@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Auto Letter Creator</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 30px;
+            background: #f4f4f4;
+        }
+        .container {
+            max-width: 700px;
+            margin: auto;
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+        }
+        input, textarea {
+            width: 100%;
+            padding: 10px;
+            margin: 8px 0;
+        }
+        button {
+            padding: 10px 20px;
+            background: #007BFF;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+        #output {
+            margin-top: 20px;
+            white-space: pre-wrap;
+            border: 1px solid #ccc;
+            padding: 15px;
+            background: #fafafa;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Auto Letter Creator</h2>
+
+    <input type="text" id="sender" placeholder="Your Name">
+    <input type="text" id="receiver" placeholder="Receiver Name">
+    <input type="text" id="subject" placeholder="Subject">
+    <textarea id="message" rows="5" placeholder="Write your message"></textarea>
+
+    <button onclick="generateLetter()">Generate Letter</button>
+
+    <div id="output"></div>
+</div>
+
+<script>
+function generateLetter() {
+    let sender = document.getElementById("sender").value;
+    let receiver = document.getElementById("receiver").value;
+    let subject = document.getElementById("subject").value;
+    let message = document.getElementById("message").value;
+
+    let today = new Date().toLocaleDateString();
+
+    let letter = `
+Date: ${today}
+
+To,
+${receiver}
+
+Subject: ${subject}
+
+Dear Sir/Madam,
+
+${message}
+
+Thank you.
+
+Yours sincerely,
+${sender}
+`;
+
+    document.getElementById("output").innerText = letter;
+}
+</script>
+
+</body>
+</html>
